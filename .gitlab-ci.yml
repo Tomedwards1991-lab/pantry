@@ -1,0 +1,32 @@
+image: microsoft/dotnet:latest
+
+services:
+  - postgres:latest
+
+stages:
+  - build
+  - test
+
+variables: 
+  test: "Testing"
+  POSTGRES_DB: "ci_db"
+  POSTGRES_USER: "ci"
+  POSTGRES_PASSWORD: "password"
+  DB_SERVER: "postgres"
+  DB_SCHEMA: "ci_db"
+  DB_USER: "ci"
+  DB_PASSWORD: "password"
+  
+before_script:
+  - "dotnet restore"
+
+build:
+  stage: build
+  script:
+    - "dotnet build"
+
+test: 
+  stage: test
+  script: 
+    - "cd $test"
+    - "dotnet test"
